@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Калькулятор чаевых</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка с приветствием пользователя -->
+        <div class="user-card" id="userCard">
+            <div class="avatar" id="userAvatar">👤</div>
+            <div class="user-info">
+                <span class="user-name" id="userName">Гость</span>
+                <span class="user-status">Гость Telegram</span>
+            </div>
+        </div>
+
+        <!-- Основной калькулятор -->
+        <div class="calculator">
+            <h1>🧮 Калькулятор чаевых</h1>
+            
+            <div class="input-group">
+                <label>💰 Сумма счёта (₽)</label>
+                <input type="number" id="billAmount" placeholder="1000" value="1000">
+            </div>
+
+            <div class="input-group">
+                <label>⭐ Чаевые (%)</label>
+                <input type="range" id="tipPercent" min="0" max="30" step="1" value="10">
+                <div class="percent-value" id="percentValue">10%</div>
+            </div>
+
+            <div class="input-group">
+                <label>👥 Количество человек</label>
+                <input type="number" id="peopleCount" min="1" max="20" value="1">
+            </div>
+
+            <div class="result">
+                <div class="result-item">
+                    <span>💵 Чаевые:</span>
+                    <strong id="tipAmount">100 ₽</strong>
+                </div>
+                <div class="result-item">
+                    <span>🍽️ Общий счёт:</span>
+                    <strong id="totalAmount">1100 ₽</strong>
+                </div>
+                <div class="result-item highlight">
+                    <span>👤 С каждого:</span>
+                    <strong id="perPerson">1100 ₽</strong>
+                </div>
+            </div>
+
+            <button id="sendButton" class="telegram-button">
+                📤 Отправить результат в чат
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
